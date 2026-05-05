@@ -49,7 +49,7 @@
     },
     "test_loss": 1.5697663250079574,
     "test_acc": 0.4227994227994228,
-    "curve_file": "artifacts_30\\cnn_lstm_training_curves.png",
+    "curve_file": "artifacts/cnn_lstm_training_curves.png",
     "history": {
       "train_loss": [
         1.948821736325728,
@@ -211,7 +211,7 @@
     },
     "test_loss": 1.9420016257449835,
     "test_acc": 0.1673881673881674,
-    "curve_file": "artifacts_30\\gnn_training_curves.png",
+    "curve_file": "artifacts/gnn_training_curves.png",
     "history": {
       "train_loss": [
         1.9502856814721226,
@@ -456,6 +456,6 @@
         "support": 693.0
       }
     },
-    "curve_file": "artifacts_30\\svm_grid_search_results.png"
+    "curve_file": "artifacts/svm_grid_search_results.png"
   }
 }
