@@ -1,10 +1,15 @@
+"""
+Train and compare three YAAD ECG emotion models: CNN+LSTM, GNN, SVM.
+Outputs: artifacts/preliminary_results.json and three PNG plots.
+"""
+
 import argparse
 import json
 import math
 import random
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import List, Tuple
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -275,15 +280,15 @@ def plot_history(history: History, out_path: Path, title: str) -> None:
     plt.close(fig)
 
 
-def plot_svm_results(results: List[Dict], out_path: Path) -> None:
+def plot_svm_results(results: List[dict], out_path: Path) -> None:
     means = [r["val_acc"] for r in results]
     labels = [f"C={r['params']['C']},g={r['params']['gamma']},k={r['params']['kernel']}" for r in results]
     fig, ax = plt.subplots(figsize=(12, 4))
     ax.bar(range(len(means)), means)
     ax.set_xticks(range(len(means)))
     ax.set_xticklabels(labels, rotation=45, ha="right")
-    ax.set_ylabel("CV Accuracy")
-    ax.set_title("SVM Grid Search Accuracy")
+    ax.set_ylabel("Validation accuracy")
+    ax.set_title("SVM hyperparameter comparison")
     fig.tight_layout()
     fig.savefig(out_path, dpi=150)
     plt.close(fig)
@@ -297,7 +302,7 @@ def main():
     parser.add_argument("--window_size", type=int, default=128)
     parser.add_argument("--stride", type=int, default=128)
     parser.add_argument("--max_windows_per_file", type=int, default=30)
-    parser.add_argument("--epochs", type=int, default=8)
+    parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--batch_size", type=int, default=64)
     args = parser.parse_args()
 
@@ -364,22 +369,6 @@ def main():
 
     cnn_test_loss, cnn_test_acc = run_epoch(best_cnn, test_loader, nn.CrossEntropyLoss(), None, device)
     plot_history(best_cnn_hist, out_dir / "cnn_lstm_training_curves.png", "CNN+LSTM")
-    cnn_section = {
-        "tuning_strategy": "manual trial-and-error with small candidate set",
-        "tested_values": cnn_results,
-        "final_params": max(cnn_results, key=lambda t: t["val_acc"])["params"],
-        "test_loss": float(cnn_test_loss),
-        "test_acc": float(cnn_test_acc),
-        "curve_file": str(out_dir / "cnn_lstm_training_curves.png"),
-        "history": {
-            "train_loss": best_cnn_hist.train_loss,
-            "val_loss": best_cnn_hist.val_loss,
-            "train_acc": best_cnn_hist.train_acc,
-            "val_acc": best_cnn_hist.val_acc,
-        },
-    }
-    with (out_dir / "cnn_lstm_results.json").open("w", encoding="utf-8") as f:
-        json.dump(cnn_section, f, indent=2)
     print(f"CNN+LSTM done. test_acc={cnn_test_acc:.4f}", flush=True)
 
     # ---------------- GNN tuning ----------------
@@ -429,22 +418,6 @@ def main():
         best_gnn, test_loader_g, nn.CrossEntropyLoss(), None, device, extra=a_hat
     )
     plot_history(best_gnn_hist, out_dir / "gnn_training_curves.png", "GNN")
-    gnn_section = {
-        "tuning_strategy": "manual trial-and-error with small candidate set",
-        "tested_values": gnn_results,
-        "final_params": max(gnn_results, key=lambda t: t["val_acc"])["params"],
-        "test_loss": float(gnn_test_loss),
-        "test_acc": float(gnn_test_acc),
-        "curve_file": str(out_dir / "gnn_training_curves.png"),
-        "history": {
-            "train_loss": best_gnn_hist.train_loss,
-            "val_loss": best_gnn_hist.val_loss,
-            "train_acc": best_gnn_hist.train_acc,
-            "val_acc": best_gnn_hist.val_acc,
-        },
-    }
-    with (out_dir / "gnn_results.json").open("w", encoding="utf-8") as f:
-        json.dump(gnn_section, f, indent=2)
     print(f"GNN done. test_acc={gnn_test_acc:.4f}", flush=True)
 
     # ---------------- SVM tuning (manual grid on validation set) ----------------
@@ -485,29 +458,6 @@ def main():
     svm_test_acc = accuracy_score(y_test, svm_pred)
     plot_svm_results(svm_results, out_dir / "svm_grid_search_results.png")
     print(f"SVM best={best_svm_params} test_acc={svm_test_acc:.4f}", flush=True)
-    svm_section = {
-        "tuning_strategy": "manual grid search using hold-out validation set",
-        "tested_values": {"C": [0.1, 1.0], "gamma": ["scale"], "kernel": ["rbf", "linear"]},
-        "trials": svm_results,
-        "final_params": best_svm_params,
-        "best_val_score": float(best_svm_val),
-        "test_acc": float(svm_test_acc),
-        "report": classification_report(y_test, svm_pred, output_dict=True, zero_division=0),
-        "curve_file": str(out_dir / "svm_grid_search_results.png"),
-    }
-    with (out_dir / "svm_results.json").open("w", encoding="utf-8") as f:
-        json.dump(svm_section, f, indent=2)
-
-    # Save reports
-    np.savez_compressed(
-        out_dir / "dataset_split_info.npz",
-        x_train_shape=np.array(x_train.shape),
-        x_val_shape=np.array(x_val.shape),
-        x_test_shape=np.array(x_test.shape),
-        y_train=y_train,
-        y_val=y_val,
-        y_test=y_test,
-    )
 
     report = {
         "dataset": {
@@ -525,7 +475,13 @@ def main():
             "final_params": max(cnn_results, key=lambda t: t["val_acc"])["params"],
             "test_loss": float(cnn_test_loss),
             "test_acc": float(cnn_test_acc),
-            "curve_file": str(out_dir / "cnn_lstm_training_curves.png"),
+            "curve_file": str((out_dir / "cnn_lstm_training_curves.png").as_posix()),
+            "history": {
+                "train_loss": best_cnn_hist.train_loss,
+                "val_loss": best_cnn_hist.val_loss,
+                "train_acc": best_cnn_hist.train_acc,
+                "val_acc": best_cnn_hist.val_acc,
+            },
         },
         "gnn": {
             "tuning_strategy": "manual trial-and-error with small candidate set",
@@ -533,7 +489,13 @@ def main():
             "final_params": max(gnn_results, key=lambda t: t["val_acc"])["params"],
             "test_loss": float(gnn_test_loss),
             "test_acc": float(gnn_test_acc),
-            "curve_file": str(out_dir / "gnn_training_curves.png"),
+            "curve_file": str((out_dir / "gnn_training_curves.png").as_posix()),
+            "history": {
+                "train_loss": best_gnn_hist.train_loss,
+                "val_loss": best_gnn_hist.val_loss,
+                "train_acc": best_gnn_hist.train_acc,
+                "val_acc": best_gnn_hist.val_acc,
+            },
         },
         "svm": {
             "tuning_strategy": "manual grid search using hold-out validation set",
@@ -547,14 +509,18 @@ def main():
             "best_val_score": float(best_svm_val),
             "test_acc": float(svm_test_acc),
             "report": classification_report(y_test, svm_pred, output_dict=True, zero_division=0),
-            "curve_file": str(out_dir / "svm_grid_search_results.png"),
+            "curve_file": str((out_dir / "svm_grid_search_results.png").as_posix()),
         },
     }
 
     with (out_dir / "preliminary_results.json").open("w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
 
-    print(json.dumps(report, indent=2))
+    print("Wrote:", (out_dir / "preliminary_results.json").resolve(), flush=True)
+    print(
+        f"Summary: CNN+LSTM test_acc={cnn_test_acc:.4f}, GNN test_acc={gnn_test_acc:.4f}, SVM test_acc={svm_test_acc:.4f}",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":
