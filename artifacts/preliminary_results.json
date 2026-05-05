@@ -1,0 +1,201 @@
+{
+  "dataset": {
+    "samples_total": 3080,
+    "window_size": 128,
+    "stride": 128,
+    "max_windows_per_file": 20,
+    "class_count": 7,
+    "label_map": {
+      "1": "emotion_1",
+      "2": "emotion_2",
+      "3": "emotion_3",
+      "4": "emotion_4",
+      "5": "emotion_5",
+      "6": "emotion_6",
+      "7": "emotion_7"
+    },
+    "note": "Labels derived from file name token v1..v7. Update mapping as needed."
+  },
+  "cnn_lstm": {
+    "tuning_strategy": "manual trial-and-error with small candidate set",
+    "tested_values": [
+      {
+        "params": {
+          "conv_channels": 16,
+          "lstm_hidden": 32,
+          "dropout": 0.2,
+          "lr": 0.001,
+          "weight_decay": 0.0001
+        },
+        "val_acc": 0.2922077922077922
+      },
+      {
+        "params": {
+          "conv_channels": 32,
+          "lstm_hidden": 64,
+          "dropout": 0.3,
+          "lr": 0.001,
+          "weight_decay": 0.0001
+        },
+        "val_acc": 0.3787878787878788
+      }
+    ],
+    "final_params": {
+      "conv_channels": 32,
+      "lstm_hidden": 64,
+      "dropout": 0.3,
+      "lr": 0.001,
+      "weight_decay": 0.0001
+    },
+    "test_loss": 1.683039671930916,
+    "test_acc": 0.329004329004329,
+    "curve_file": "artifacts\\cnn_lstm_training_curves.png"
+  },
+  "gnn": {
+    "tuning_strategy": "manual trial-and-error with small candidate set",
+    "tested_values": [
+      {
+        "params": {
+          "hidden": 32,
+          "dropout": 0.2,
+          "lr": 0.001,
+          "weight_decay": 0.0001
+        },
+        "val_acc": 0.12987012987012986
+      },
+      {
+        "params": {
+          "hidden": 64,
+          "dropout": 0.3,
+          "lr": 0.001,
+          "weight_decay": 0.0001
+        },
+        "val_acc": 0.14935064935064934
+      }
+    ],
+    "final_params": {
+      "hidden": 64,
+      "dropout": 0.3,
+      "lr": 0.001,
+      "weight_decay": 0.0001
+    },
+    "test_loss": 1.943836815945514,
+    "test_acc": 0.170995670995671,
+    "curve_file": "artifacts\\gnn_training_curves.png"
+  },
+  "svm": {
+    "tuning_strategy": "manual grid search using hold-out validation set",
+    "tested_values": {
+      "C": [
+        0.1,
+        1.0
+      ],
+      "gamma": [
+        "scale"
+      ],
+      "kernel": [
+        "rbf",
+        "linear"
+      ]
+    },
+    "trials": [
+      {
+        "params": {
+          "C": 0.1,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        "val_acc": 0.30303030303030304
+      },
+      {
+        "params": {
+          "C": 1.0,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        "val_acc": 0.37445887445887444
+      },
+      {
+        "params": {
+          "C": 0.1,
+          "gamma": "scale",
+          "kernel": "linear"
+        },
+        "val_acc": 0.24891774891774893
+      },
+      {
+        "params": {
+          "C": 1.0,
+          "gamma": "scale",
+          "kernel": "linear"
+        },
+        "val_acc": 0.24891774891774893
+      }
+    ],
+    "final_params": {
+      "C": 1.0,
+      "gamma": "scale",
+      "kernel": "rbf"
+    },
+    "best_val_score": 0.37445887445887444,
+    "test_acc": 0.2987012987012987,
+    "report": {
+      "0": {
+        "precision": 0.3617021276595745,
+        "recall": 0.25757575757575757,
+        "f1-score": 0.3008849557522124,
+        "support": 66.0
+      },
+      "1": {
+        "precision": 0.22058823529411764,
+        "recall": 0.22727272727272727,
+        "f1-score": 0.22388059701492538,
+        "support": 66.0
+      },
+      "2": {
+        "precision": 0.3384615384615385,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.33587786259541985,
+        "support": 66.0
+      },
+      "3": {
+        "precision": 0.23809523809523808,
+        "recall": 0.22727272727272727,
+        "f1-score": 0.23255813953488372,
+        "support": 66.0
+      },
+      "4": {
+        "precision": 0.49295774647887325,
+        "recall": 0.5303030303030303,
+        "f1-score": 0.5109489051094891,
+        "support": 66.0
+      },
+      "5": {
+        "precision": 0.25773195876288657,
+        "recall": 0.3787878787878788,
+        "f1-score": 0.3067484662576687,
+        "support": 66.0
+      },
+      "6": {
+        "precision": 0.17647058823529413,
+        "recall": 0.13636363636363635,
+        "f1-score": 0.15384615384615385,
+        "support": 66.0
+      },
+      "accuracy": 0.2987012987012987,
+      "macro avg": {
+        "precision": 0.2980010618553604,
+        "recall": 0.2987012987012987,
+        "f1-score": 0.2949635828729647,
+        "support": 462.0
+      },
+      "weighted avg": {
+        "precision": 0.2980010618553604,
+        "recall": 0.2987012987012987,
+        "f1-score": 0.29496358287296476,
+        "support": 462.0
+      }
+    },
+    "curve_file": "artifacts\\svm_grid_search_results.png"
+  }
+}

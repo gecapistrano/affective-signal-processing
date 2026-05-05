@@ -1,0 +1,115 @@
+{
+  "tuning_strategy": "manual grid search using hold-out validation set",
+  "tested_values": {
+    "C": [
+      0.1,
+      1.0
+    ],
+    "gamma": [
+      "scale"
+    ],
+    "kernel": [
+      "rbf",
+      "linear"
+    ]
+  },
+  "trials": [
+    {
+      "params": {
+        "C": 0.1,
+        "gamma": "scale",
+        "kernel": "rbf"
+      },
+      "val_acc": 0.30303030303030304
+    },
+    {
+      "params": {
+        "C": 1.0,
+        "gamma": "scale",
+        "kernel": "rbf"
+      },
+      "val_acc": 0.37445887445887444
+    },
+    {
+      "params": {
+        "C": 0.1,
+        "gamma": "scale",
+        "kernel": "linear"
+      },
+      "val_acc": 0.24891774891774893
+    },
+    {
+      "params": {
+        "C": 1.0,
+        "gamma": "scale",
+        "kernel": "linear"
+      },
+      "val_acc": 0.24891774891774893
+    }
+  ],
+  "final_params": {
+    "C": 1.0,
+    "gamma": "scale",
+    "kernel": "rbf"
+  },
+  "best_val_score": 0.37445887445887444,
+  "test_acc": 0.2987012987012987,
+  "report": {
+    "0": {
+      "precision": 0.3617021276595745,
+      "recall": 0.25757575757575757,
+      "f1-score": 0.3008849557522124,
+      "support": 66.0
+    },
+    "1": {
+      "precision": 0.22058823529411764,
+      "recall": 0.22727272727272727,
+      "f1-score": 0.22388059701492538,
+      "support": 66.0
+    },
+    "2": {
+      "precision": 0.3384615384615385,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.33587786259541985,
+      "support": 66.0
+    },
+    "3": {
+      "precision": 0.23809523809523808,
+      "recall": 0.22727272727272727,
+      "f1-score": 0.23255813953488372,
+      "support": 66.0
+    },
+    "4": {
+      "precision": 0.49295774647887325,
+      "recall": 0.5303030303030303,
+      "f1-score": 0.5109489051094891,
+      "support": 66.0
+    },
+    "5": {
+      "precision": 0.25773195876288657,
+      "recall": 0.3787878787878788,
+      "f1-score": 0.3067484662576687,
+      "support": 66.0
+    },
+    "6": {
+      "precision": 0.17647058823529413,
+      "recall": 0.13636363636363635,
+      "f1-score": 0.15384615384615385,
+      "support": 66.0
+    },
+    "accuracy": 0.2987012987012987,
+    "macro avg": {
+      "precision": 0.2980010618553604,
+      "recall": 0.2987012987012987,
+      "f1-score": 0.2949635828729647,
+      "support": 462.0
+    },
+    "weighted avg": {
+      "precision": 0.2980010618553604,
+      "recall": 0.2987012987012987,
+      "f1-score": 0.29496358287296476,
+      "support": 462.0
+    }
+  },
+  "curve_file": "artifacts\\svm_grid_search_results.png"
+}
