@@ -45,18 +45,19 @@ All three algorithms **exceed the reference paper's CNN+LSTM baseline** by over 
 ```
 empathic/
 ├── src/
-│   ├── feature_extraction.py   # Signal I/O, preprocessing, 88-feature extraction
-│   ├── ensemble_pipeline.py    # Ensemble training with optimized blending
-│   ├── train_models.py         # Main 8-class / 4-class training pipeline
-│   └── train_4class.py         # Specialized 4-class multi-variant training
+│   ├── feature_extraction.py       # Signal I/O, preprocessing, 88-feature extraction
+│   ├── ensemble_pipeline.py        # Ensemble training with optimized blending
+│   ├── train_models.py             # Main 8-class / 4-class training pipeline
+│   └── train_4class.py             # Specialized 4-class multi-variant training
 ├── results/
-│   ├── emotion_8class_results.json
-│   ├── four_class_results.json
-│   └── four_class_push_results.json
-├── docs/
-│   ├── Project_Documentation.pdf   # Full project documentation (12 chapters)
-│   └── generate_documentation.py
-├── DATASET/                        # YAAD dataset (ECG + GSR + labels)
+│   ├── emotion_8class_results.json # 8-class accuracy scores across seeds
+│   ├── four_class_results.json     # 4-class accuracy scores (10-seed run)
+│   └── four_class_push_results.json# 4-class push results (multi-variant)
+├── DATASET/
+│   ├── Raw Data/Multimodal/ECG/    # Raw ECG signals (.dat, 12 participants)
+│   ├── Raw Data/Multimodal/GSR/    # Raw GSR signals (.dat, 12 participants)
+│   └── Self-Annotation Labels/     # Emotion labels (.xlsx)
+├── README.md
 └── requirements.txt
 ```
 
