@@ -10,3 +10,7 @@ env/
 *.log
 .DS_Store
 Thumbs.db
+
+# Dataset binary files (too large for git)
+DATASET/Raw Data/Multimodal/
+DATASET/Raw Data/Single Modal/

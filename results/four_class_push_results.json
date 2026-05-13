@@ -1,0 +1,68 @@
+{
+  "label_target": "four_class",
+  "algorithms": {
+    "HGB": {
+      "best": 0.805668016194332,
+      "best_seed": 88,
+      "mean": 0.805668016194332,
+      "std": 0.0,
+      "above_80": true
+    },
+    "MegaEnsemble": {
+      "best": 0.805668016194332,
+      "best_seed": 88,
+      "mean": 0.805668016194332,
+      "std": 0.0,
+      "above_80": true
+    },
+    "CatBoost": {
+      "best": 0.8016194331983806,
+      "best_seed": 88,
+      "mean": 0.8016194331983806,
+      "std": 0.0,
+      "above_80": true
+    },
+    "LightGBM": {
+      "best": 0.7975708502024291,
+      "best_seed": 88,
+      "mean": 0.7975708502024291,
+      "std": 0.0,
+      "above_80": false
+    },
+    "XGBoost": {
+      "best": 0.7935222672064778,
+      "best_seed": 88,
+      "mean": 0.7935222672064778,
+      "std": 0.0,
+      "above_80": false
+    },
+    "Hierarchical": {
+      "best": 0.7935222672064778,
+      "best_seed": 88,
+      "mean": 0.7935222672064778,
+      "std": 0.0,
+      "above_80": false
+    },
+    "ExtraTrees": {
+      "best": 0.7854251012145749,
+      "best_seed": 88,
+      "mean": 0.7854251012145749,
+      "std": 0.0,
+      "above_80": false
+    },
+    "RandomForest": {
+      "best": 0.7854251012145749,
+      "best_seed": 88,
+      "mean": 0.7854251012145749,
+      "std": 0.0,
+      "above_80": false
+    }
+  },
+  "goal_achieved": true,
+  "families_above_80": [
+    "HGB",
+    "MegaEnsemble",
+    "CatBoost"
+  ],
+  "n_above_80": 3
+}

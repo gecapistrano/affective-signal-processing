@@ -1,0 +1,267 @@
+{
+  "label_target": "emotion_8",
+  "classes": [
+    "Anger",
+    "Disgust",
+    "Fear",
+    "Happy",
+    "Mixed",
+    "Neutral",
+    "Sad",
+    "Surprise"
+  ],
+  "n_seeds": 3,
+  "algorithms": {
+    "HGB": {
+      "best": 0.8097165991902834,
+      "best_seed": 123,
+      "mean": 0.8029689608636977,
+      "std": 0.005049470157589662,
+      "all_scores": {
+        "42": 0.7975708502024291,
+        "123": 0.8097165991902834,
+        "7": 0.8016194331983806
+      },
+      "above_80": true
+    },
+    "ExtraTrees": {
+      "best": 0.805668016194332,
+      "best_seed": 7,
+      "mean": 0.7962213225371121,
+      "std": 0.006881267899585418,
+      "all_scores": {
+        "42": 0.7935222672064778,
+        "123": 0.7894736842105263,
+        "7": 0.805668016194332
+      },
+      "above_80": true
+    },
+    "LightGBM": {
+      "best": 0.8016194331983806,
+      "best_seed": 7,
+      "mean": 0.7962213225371121,
+      "std": 0.003817040654178378,
+      "all_scores": {
+        "42": 0.7935222672064778,
+        "123": 0.7935222672064778,
+        "7": 0.8016194331983806
+      },
+      "above_80": true
+    },
+    "Hierarchical": {
+      "best": 0.8016194331983806,
+      "best_seed": 7,
+      "mean": 0.7962213225371121,
+      "std": 0.003817040654178378,
+      "all_scores": {
+        "42": 0.7935222672064778,
+        "123": 0.7935222672064778,
+        "7": 0.8016194331983806
+      },
+      "above_80": true
+    },
+    "MegaEnsemble": {
+      "best": 0.8016194331983806,
+      "best_seed": 123,
+      "mean": 0.8002699055330634,
+      "std": 0.0019085203270892152,
+      "all_scores": {
+        "42": 0.7975708502024291,
+        "123": 0.8016194331983806,
+        "7": 0.8016194331983806
+      },
+      "above_80": true
+    },
+    "XGBoost": {
+      "best": 0.7975708502024291,
+      "best_seed": 7,
+      "mean": 0.7948717948717948,
+      "std": 0.0019085203270891628,
+      "all_scores": {
+        "42": 0.7935222672064778,
+        "123": 0.7935222672064778,
+        "7": 0.7975708502024291
+      },
+      "above_80": false
+    },
+    "CatBoost": {
+      "best": 0.7894736842105263,
+      "best_seed": 7,
+      "mean": 0.7854251012145749,
+      "std": 0.0033056541737964476,
+      "all_scores": {
+        "42": 0.7854251012145749,
+        "123": 0.7813765182186235,
+        "7": 0.7894736842105263
+      },
+      "above_80": false
+    },
+    "RandomForest": {
+      "best": 0.7894736842105263,
+      "best_seed": 7,
+      "mean": 0.7840755735492578,
+      "std": 0.005049470157589662,
+      "all_scores": {
+        "42": 0.7773279352226721,
+        "123": 0.7854251012145749,
+        "7": 0.7894736842105263
+      },
+      "above_80": false
+    }
+  },
+  "goal_achieved": true,
+  "algorithms_above_80": [
+    "HGB",
+    "ExtraTrees",
+    "LightGBM",
+    "Hierarchical",
+    "MegaEnsemble"
+  ],
+  "n_above_80": 5,
+  "per_seed": {
+    "42": {
+      "LightGBM": {
+        "test_acc_window": 0.7546614327772326,
+        "test_acc_trial_best": 0.7935222672064778,
+        "fit_time": 80.80742812156677
+      },
+      "XGBoost": {
+        "test_acc_window": 0.745829244357213,
+        "test_acc_trial_best": 0.7935222672064778,
+        "fit_time": 66.0415449142456
+      },
+      "CatBoost": {
+        "test_acc_window": 0.7252208047105005,
+        "test_acc_trial_best": 0.7854251012145749,
+        "fit_time": 183.9085419178009
+      },
+      "ExtraTrees": {
+        "test_acc_window": 0.7546614327772326,
+        "test_acc_trial_best": 0.7935222672064778,
+        "fit_time": 4.277702569961548
+      },
+      "RandomForest": {
+        "test_acc_window": 0.7433758586849852,
+        "test_acc_trial_best": 0.7773279352226721,
+        "fit_time": 10.116228103637695
+      },
+      "HGB": {
+        "test_acc_window": 0.7389597644749755,
+        "test_acc_trial_best": 0.7975708502024291,
+        "fit_time": 22.07607388496399
+      },
+      "Hierarchical": {
+        "test_acc_window": 0.7522080471050049,
+        "test_acc_trial_best": 0.7935222672064778
+      },
+      "MegaEnsemble": {
+        "test_acc_window": 0.73846908734053,
+        "test_acc_trial_best": 0.7975708502024291,
+        "members": [
+          "HGB",
+          "LightGBM",
+          "XGBoost",
+          "ExtraTrees",
+          "Hierarchical",
+          "CatBoost"
+        ]
+      }
+    },
+    "123": {
+      "LightGBM": {
+        "test_acc_window": 0.7482826300294406,
+        "test_acc_trial_best": 0.7935222672064778,
+        "fit_time": 83.35011529922485
+      },
+      "XGBoost": {
+        "test_acc_window": 0.7369970559371933,
+        "test_acc_trial_best": 0.7935222672064778,
+        "fit_time": 66.38191890716553
+      },
+      "CatBoost": {
+        "test_acc_window": 0.7188420019627085,
+        "test_acc_trial_best": 0.7813765182186235,
+        "fit_time": 183.69276428222656
+      },
+      "ExtraTrees": {
+        "test_acc_window": 0.7492639842983317,
+        "test_acc_trial_best": 0.7894736842105263,
+        "fit_time": 4.33707857131958
+      },
+      "RandomForest": {
+        "test_acc_window": 0.7404317958783121,
+        "test_acc_trial_best": 0.7854251012145749,
+        "fit_time": 10.024866580963135
+      },
+      "HGB": {
+        "test_acc_window": 0.7355250245338567,
+        "test_acc_trial_best": 0.8097165991902834,
+        "fit_time": 29.048779487609863
+      },
+      "Hierarchical": {
+        "test_acc_window": 0.7482826300294406,
+        "test_acc_trial_best": 0.7935222672064778
+      },
+      "MegaEnsemble": {
+        "test_acc_window": 0.7423945044160942,
+        "test_acc_trial_best": 0.8016194331983806,
+        "members": [
+          "HGB",
+          "LightGBM",
+          "XGBoost",
+          "Hierarchical",
+          "ExtraTrees",
+          "RandomForest"
+        ]
+      }
+    },
+    "7": {
+      "LightGBM": {
+        "test_acc_window": 0.7551521099116781,
+        "test_acc_trial_best": 0.8016194331983806,
+        "fit_time": 89.2839663028717
+      },
+      "XGBoost": {
+        "test_acc_window": 0.7463199214916585,
+        "test_acc_trial_best": 0.7975708502024291,
+        "fit_time": 60.96396088600159
+      },
+      "CatBoost": {
+        "test_acc_window": 0.732090284592738,
+        "test_acc_trial_best": 0.7894736842105263,
+        "fit_time": 177.86770462989807
+      },
+      "ExtraTrees": {
+        "test_acc_window": 0.7590775269872424,
+        "test_acc_trial_best": 0.805668016194332,
+        "fit_time": 3.9139022827148438
+      },
+      "RandomForest": {
+        "test_acc_window": 0.753189401373896,
+        "test_acc_trial_best": 0.7894736842105263,
+        "fit_time": 10.283998489379883
+      },
+      "HGB": {
+        "test_acc_window": 0.7428851815505397,
+        "test_acc_trial_best": 0.8016194331983806,
+        "fit_time": 20.143142700195312
+      },
+      "Hierarchical": {
+        "test_acc_window": 0.7512266928361139,
+        "test_acc_trial_best": 0.8016194331983806
+      },
+      "MegaEnsemble": {
+        "test_acc_window": 0.7473012757605496,
+        "test_acc_trial_best": 0.8016194331983806,
+        "members": [
+          "ExtraTrees",
+          "LightGBM",
+          "HGB",
+          "Hierarchical",
+          "XGBoost",
+          "CatBoost"
+        ]
+      }
+    }
+  }
+}

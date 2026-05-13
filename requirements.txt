@@ -1,6 +1,11 @@
 numpy
 pandas
-matplotlib
 scikit-learn
 scipy
-torch
+PyWavelets
+xgboost
+lightgbm
+catboost
+imbalanced-learn
+openpyxl
+fpdf2
