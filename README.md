@@ -132,18 +132,17 @@ The dataset is included in this repository under `DATASET/` for reproducibility.
 
 ## Reference Study
 
-This work builds upon and improves the results of the original YAAD study:
+This work builds upon and improves the baseline results reported in the original YAAD study:
 
 > **Dar, M.N., Akram, M.U., Rahim, A. et al.** *"YAAD: Young Adult's Affective Data Using Wearable ECG and GSR Sensors."*
 > [ResearchGate](https://www.researchgate.net/publication/361180210_YAAD_Young_Adult's_Affective_Data_Using_Wearable_ECG_and_GSR_sensors)
 >
-> Achieved 66.64% on 8-class and 69.66% on 4-class emotion classification using a CNN+LSTM architecture on ECG signals.
+> Reported baseline accuracy: 66.64% on 8-class emotion classification and 69.66% on 4-class valence-arousal classification.
 
 Our approach differs by:
-- Using **multimodal** input (ECG + GSR instead of ECG only)
-- Extracting **handcrafted physiological features** instead of learning from raw signals
-- Employing **gradient boosting ensembles** instead of deep learning
-- Achieving **80%+ accuracy**, exceeding the baseline by over 10 percentage points
+- Extracting **88 handcrafted physiological features** (time-domain, frequency-domain, wavelet, and cross-modal) compared to the 20 ECG features provided in the original study
+- Employing **gradient boosting ensembles** (HGB, LightGBM, CatBoost) as classifiers
+- Achieving **80%+ accuracy** on both tasks, exceeding the reported baseline by over 10 percentage points
 
 ---
 
