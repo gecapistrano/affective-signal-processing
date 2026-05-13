@@ -134,15 +134,16 @@ The dataset is included in this repository under `DATASET/` for reproducibility.
 
 This work builds upon and improves the baseline results reported in the original YAAD study:
 
-> **Dar, M.N., Akram, M.U., Rahim, A. et al.** *"YAAD: Young Adult's Affective Data Using Wearable ECG and GSR Sensors."*
-> [ResearchGate](https://www.researchgate.net/publication/361180210_YAAD_Young_Adult's_Affective_Data_Using_Wearable_ECG_and_GSR_sensors)
+> **Dar, M.N., Khawaja, S.G., Rahim, A., Rahim, A., Akram, M.U.** *"YAAD: Young Adult's Affective Data Using Wearable ECG and GSR Sensors."* IEEE ICACS 2022.
+> [ResearchGate](https://www.researchgate.net/publication/361180210_YAAD_Young_Adult's_Affective_Data_Using_Wearable_ECG_and_GSR_sensors) | DOI: 10.1109/ICACS55311.2022.9787465
 >
-> Reported baseline accuracy: 66.64% on 8-class emotion classification and 69.66% on 4-class valence-arousal classification.
+> Baseline: **66.64%** on 8-class and **69.66%** on 4-class using a CNN-LSTM architecture on **ECG signals only** (all 25 participants, 1-sec segments, 70/30 split).
 
 Our approach differs by:
-- Extracting **88 handcrafted physiological features** (time-domain, frequency-domain, wavelet, and cross-modal) compared to the 20 ECG features provided in the original study
-- Employing **gradient boosting ensembles** (HGB, LightGBM, CatBoost) as classifiers
-- Achieving **80%+ accuracy** on both tasks, exceeding the reported baseline by over 10 percentage points
+- Using **multimodal** input (ECG + GSR combined) instead of the ECG-only baseline
+- Extracting **88 handcrafted physiological features** (time-domain, frequency-domain, wavelet, HRV, and cross-modal ECG-GSR coupling) vs. learning from raw 1-sec segments
+- Employing **gradient boosting ensembles** (HGB, LightGBM, CatBoost) instead of the CNN-LSTM deep learning architecture
+- Achieving **80%+ accuracy** on both tasks, exceeding the baseline by over 10 percentage points
 
 ---
 
