@@ -147,19 +147,6 @@ Our approach differs by:
 
 ---
 
-## Documentation
-
-A comprehensive **12-chapter PDF documentation** is available at [`docs/Project_Documentation.pdf`](docs/Project_Documentation.pdf), covering:
-
-- Complete methodology and data pipeline
-- Detailed explanations of all three algorithms
-- All 88 features with mathematical descriptions
-- Results analysis and comparison with reference study
-- Full glossary of technical terminology
-- Academic references
-
----
-
 ## Tech Stack
 
 | Component | Tool |
