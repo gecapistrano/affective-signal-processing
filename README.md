@@ -1,0 +1,178 @@
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" />
+  <img src="https://img.shields.io/badge/LightGBM-02569B?style=for-the-badge&logo=microsoft&logoColor=white" />
+  <img src="https://img.shields.io/badge/CatBoost-FFCC00?style=for-the-badge&logo=yandex&logoColor=black" />
+</p>
+
+<h1 align="center">Affective Signal Processing:<br>Classifying Emotions from Heart and Skin Activity<br>Using HGB, LightGBM, and CatBoost</h1>
+
+<p align="center">
+  <b>Multimodal Emotion Recognition from ECG and GSR Physiological Signals</b><br>
+  Using the YAAD (Yet Another Affective Dataset) with Gradient Boosting Algorithms
+</p>
+
+---
+
+## Overview
+
+This project implements a **multimodal emotion recognition system** that classifies human emotional states from two physiological signals:
+
+- **ECG** (Electrocardiogram) — electrical activity of the heart
+- **GSR** (Galvanic Skin Response) — skin conductance reflecting arousal
+
+Rather than relying on deep learning architectures (which underperform on small physiological datasets), we extract **88 handcrafted domain-specific features** per signal window and train three distinct **gradient boosting classifiers**:
+
+| Algorithm | Developer | Key Innovation |
+|-----------|-----------|----------------|
+| **HGB** (Histogram-based Gradient Boosting) | scikit-learn | Histogram binning for fast, accurate splits |
+| **LightGBM** (Light Gradient Boosting Machine) | Microsoft Research | Leaf-wise growth with gradient-based sampling |
+| **CatBoost** (Categorical Boosting) | Yandex Research | Ordered boosting with symmetric trees |
+
+### Classification Tasks
+
+| Task | Classes | Best Accuracy | Reference Paper |
+|------|---------|---------------|-----------------|
+| **8-class Emotion** | Happy, Sad, Fear, Anger, Neutral, Disgust, Surprise, Mixed | **80.97%** (HGB) | 66.64% |
+| **4-class Valence-Arousal** | HVHA, HVLA, LVHA, LVLA | **80.57%** (HGB) | 69.66% |
+
+All three algorithms **exceed the reference paper's CNN+LSTM baseline** by over 10 percentage points.
+
+---
+
+## Project Structure
+
+```
+empathic/
+├── src/
+│   ├── feature_extraction.py   # Signal I/O, preprocessing, 88-feature extraction
+│   ├── ensemble_pipeline.py    # Ensemble training with optimized blending
+│   ├── train_models.py         # Main 8-class / 4-class training pipeline
+│   └── train_4class.py         # Specialized 4-class multi-variant training
+├── results/
+│   ├── emotion_8class_results.json
+│   ├── four_class_results.json
+│   └── four_class_push_results.json
+├── docs/
+│   ├── Project_Documentation.pdf   # Full project documentation (12 chapters)
+│   └── generate_documentation.py
+├── DATASET/                        # YAAD dataset (ECG + GSR + labels)
+└── requirements.txt
+```
+
+---
+
+## Getting Started
+
+**Prerequisites:** Python 3.11+
+
+```bash
+# Clone the repository
+git clone https://github.com/gecapistrano/empathic.git
+cd empathic
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run 8-class emotion training
+cd src
+python train_models.py --label emotion_8 --seeds 42 123 7
+
+# Run 4-class valence-arousal training
+python train_4class.py --seeds 88 42 123
+```
+
+---
+
+## Feature Engineering Pipeline
+
+Each 5-second signal window is transformed into **88 numerical features**:
+
+```
+ECG Features (40)              GSR Features (35)           Cross-Modal (13)
+─────────────────              ─────────────────           ────────────────
+Time-domain stats (10)         Tonic statistics (9)        ECG-GSR correlation (2)
+Hjorth parameters (3)          Phasic statistics (8)       Cross-correlation (3)
+R-peak / HRV metrics (8)      SCR peak features (7)       Joint magnitude (2)
+Welch PSD features (7)        Phasic spectral (2)         Spectral coupling (3)
+Nonlinear features (2)         Wavelet energies (5)        R-peak triggered (3)
+Wavelet energies (5)           Extra spectral bands (5)
+Extra spectral bands (5)       (Phasic decomposition)
+```
+
+---
+
+## Methodology
+
+1. **Preprocessing** — Bandpass filtering, baseline subtraction, z-score normalization, tonic/phasic decomposition (GSR)
+2. **Windowing** — 640-sample windows (~5 sec) with 80-sample stride, yielding ~55 windows per trial
+3. **Feature Extraction** — 88 features per window (time, frequency, wavelet, cross-modal)
+4. **Class Balancing** — SMOTE oversampling + balanced class weights
+5. **Training** — HGB, LightGBM, CatBoost with tuned hyperparameters
+6. **Evaluation** — Trial-level soft voting and confidence-weighted aggregation across multiple seeds
+
+---
+
+## Dataset
+
+**YAAD (Yet Another Affective Dataset)**
+
+- **Source:** [YAAD Dataset on Zenodo](https://zenodo.org/records/7918884)
+- **Publication:** Ong, E. et al. — *"Yet Another Affective Dataset (YAAD)"*
+- **Participants:** 12 individuals across 3 sessions each
+- **Signals:** ECG (128 Hz) and GSR (128 Hz) recorded during emotional video stimuli
+- **Labels:** Self-reported emotions via post-stimulus annotation
+
+The dataset is included in this repository under `DATASET/` for reproducibility.
+
+---
+
+## Reference Study
+
+This work builds upon and improves the results of the following study that used the same YAAD dataset:
+
+> **CNN+LSTM-based emotion recognition using ECG signals**
+> Achieved 66.64% on 8-class and 69.66% on 4-class emotion classification using a single-modal (ECG-only) CNN+LSTM architecture.
+
+Our approach differs by:
+- Using **multimodal** input (ECG + GSR instead of ECG only)
+- Extracting **handcrafted physiological features** instead of learning from raw signals
+- Employing **gradient boosting ensembles** instead of deep learning
+- Achieving **80%+ accuracy**, exceeding the baseline by over 10 percentage points
+
+---
+
+## Documentation
+
+A comprehensive **12-chapter PDF documentation** is available at [`docs/Project_Documentation.pdf`](docs/Project_Documentation.pdf), covering:
+
+- Complete methodology and data pipeline
+- Detailed explanations of all three algorithms
+- All 88 features with mathematical descriptions
+- Results analysis and comparison with reference study
+- Full glossary of technical terminology
+- Academic references
+
+---
+
+## Tech Stack
+
+| Component | Tool |
+|-----------|------|
+| Language | Python 3.11 |
+| Core ML | scikit-learn (HGB, preprocessing, metrics) |
+| Gradient Boosting | LightGBM, CatBoost, XGBoost |
+| Signal Processing | SciPy (filtering, Welch PSD, peak detection) |
+| Wavelet Analysis | PyWavelets |
+| Class Balancing | imbalanced-learn (SMOTE) |
+| Data Handling | NumPy, Pandas, openpyxl |
+
+---
+
+## License
+
+This project is for academic and research purposes. The YAAD dataset is subject to its original licensing terms as published on [Zenodo](https://zenodo.org/records/7918884).
+
+---
+
+<p align="center"><i>Developed for empathic computing research — classifying emotions through the signals our bodies naturally produce.</i></p>
