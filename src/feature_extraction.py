@@ -1,5 +1,5 @@
 """
-Feature extraction utilities for the YAAD multimodal emotion recognition project.
+Feature extraction utilities for the YAAD (Young Adult's Affective Data) emotion recognition project.
 
 This module handles loading ECG and GSR signals from the YAAD dataset,
 preprocessing them (filtering, z-scoring, tonic/phasic decomposition for GSR),

@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>Multimodal Emotion Recognition from ECG and GSR Physiological Signals</b><br>
-  Using the YAAD (Yet Another Affective Dataset) with Gradient Boosting Algorithms
+  Using the YAAD (Young Adult's Affective Data) with Gradient Boosting Algorithms
 </p>
 
 ---
@@ -115,13 +115,16 @@ Extra spectral bands (5)       (Phasic decomposition)
 
 ## Dataset
 
-**YAAD (Yet Another Affective Dataset)**
+**YAAD (Young Adult's Affective Data) Using ECG and GSR Signals**
 
-- **Source:** [YAAD Dataset on Zenodo](https://zenodo.org/records/7918884)
-- **Publication:** Ong, E. et al. — *"Yet Another Affective Dataset (YAAD)"*
-- **Participants:** 12 individuals across 3 sessions each
-- **Signals:** ECG (128 Hz) and GSR (128 Hz) recorded during emotional video stimuli
-- **Labels:** Self-reported emotions via post-stimulus annotation
+- **Source:** [YAAD Dataset on Mendeley Data](https://data.mendeley.com/datasets/g2p7vwxyn2/4)
+- **DOI:** 10.17632/g2p7vwxyn2.4
+- **Contributors:** Muhammad Usman Akram, Muhammad Najam Dar, Amna Rahim
+- **Participants:** 25 total (12 multimodal ECG+GSR, 13 single-modal ECG)
+- **Signals:** ECG and GSR acquired using Shimmer3 wearable sensors at 128 Hz
+- **Stimuli:** 21 video clips across 3 sessions, designed to elicit 7 emotional states
+- **Labels:** Self-annotated valence, arousal, dominance, and categorical emotions
+- **License:** CC BY 4.0
 
 The dataset is included in this repository under `DATASET/` for reproducibility.
 
@@ -129,10 +132,12 @@ The dataset is included in this repository under `DATASET/` for reproducibility.
 
 ## Reference Study
 
-This work builds upon and improves the results of the following study that used the same YAAD dataset:
+This work builds upon and improves the results of the original YAAD study:
 
-> **CNN+LSTM-based emotion recognition using ECG signals**
-> Achieved 66.64% on 8-class and 69.66% on 4-class emotion classification using a single-modal (ECG-only) CNN+LSTM architecture.
+> **Dar, M.N., Akram, M.U., Rahim, A. et al.** *"YAAD: Young Adult's Affective Data Using Wearable ECG and GSR Sensors."*
+> [ResearchGate](https://www.researchgate.net/publication/361180210_YAAD_Young_Adult's_Affective_Data_Using_Wearable_ECG_and_GSR_sensors)
+>
+> Achieved 66.64% on 8-class and 69.66% on 4-class emotion classification using a CNN+LSTM architecture on ECG signals.
 
 Our approach differs by:
 - Using **multimodal** input (ECG + GSR instead of ECG only)
@@ -171,7 +176,7 @@ A comprehensive **12-chapter PDF documentation** is available at [`docs/Project_
 
 ## License
 
-This project is for academic and research purposes. The YAAD dataset is subject to its original licensing terms as published on [Zenodo](https://zenodo.org/records/7918884).
+This project is for academic and research purposes. The YAAD dataset is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as published on [Mendeley Data](https://data.mendeley.com/datasets/g2p7vwxyn2/4).
 
 ---
 
