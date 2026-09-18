@@ -38,21 +38,39 @@ Rather than relying on deep learning architectures (which underperform on small 
 
 All three algorithms **exceed the reference paper's CNN+LSTM baseline** by over 10 percentage points.
 
+### Results
+
+<p align="center">
+  <img src="results/accuracy_comparison.png" alt="Accuracy of eight tree-ensemble models on the 8-class and 4-class tasks, all above the published CNN-LSTM baseline" width="100%">
+</p>
+
+Every model evaluated clears the published baseline on both tasks. Scores are
+trial-level accuracy for the best seed; the figure is generated directly from
+the committed JSON in `results/` via `python src/plot_results.py`, so the
+numbers in this README cannot drift from the numbers in the repository.
+
+Five models cross 80% on the 8-class task (HGB, ExtraTrees, LightGBM, the
+hierarchical classifier, and the mega-ensemble), with HGB best at **80.97%**.
+Across three seeds HGB averages 80.30% with a standard deviation of 0.50
+points, so the result is stable rather than a lucky split.
+
 ---
 
 ## Project Structure
 
 ```
-empathic/
+affective-signal-processing/
 ├── src/
 │   ├── feature_extraction.py       # Signal I/O, preprocessing, 88-feature extraction
 │   ├── ensemble_pipeline.py        # Ensemble training with optimized blending
 │   ├── train_models.py             # Main 8-class / 4-class training pipeline
-│   └── train_4class.py             # Specialized 4-class multi-variant training
+│   ├── train_4class.py             # Specialized 4-class multi-variant training
+│   └── plot_results.py             # Renders the accuracy figure from results/
 ├── results/
 │   ├── emotion_8class_results.json # 8-class accuracy scores across seeds
 │   ├── four_class_results.json     # 4-class accuracy scores (10-seed run)
-│   └── four_class_push_results.json# 4-class push results (multi-variant)
+│   ├── four_class_push_results.json# 4-class push results (multi-variant)
+│   └── accuracy_comparison.png     # Generated figure used in this README
 ├── DATASET/
 │   ├── Raw Data/Multimodal/ECG/    # Raw ECG signals (.dat, 12 participants)
 │   ├── Raw Data/Multimodal/GSR/    # Raw GSR signals (.dat, 12 participants)
@@ -69,8 +87,8 @@ empathic/
 
 ```bash
 # Clone the repository
-git clone https://github.com/gecapistrano/empathic.git
-cd empathic
+git clone https://github.com/gecapistrano/affective-signal-processing.git
+cd affective-signal-processing
 
 # Install dependencies
 pip install -r requirements.txt
@@ -82,6 +100,15 @@ python train_models.py --label emotion_8 --seeds 42 123 7
 # Run 4-class valence-arousal training
 python train_4class.py --seeds 88 42 123
 ```
+
+Regenerate the results figure at any time from the committed scores:
+
+```bash
+python src/plot_results.py    # writes results/accuracy_comparison.png
+```
+
+The YAAD dataset is committed under `DATASET/`, so the pipeline runs end to end
+with no external downloads.
 
 ---
 
@@ -164,7 +191,15 @@ Our approach differs by:
 
 ## License
 
-This project is for academic and research purposes. The YAAD dataset is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as published on [Mendeley Data](https://data.mendeley.com/datasets/g2p7vwxyn2/4).
+The code in this repository is released under the [MIT License](LICENSE).
+
+The YAAD dataset redistributed under `DATASET/` is the work of Dar, Khawaja,
+Rahim, Rahim, and Akram, and is licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as published on
+[Mendeley Data](https://data.mendeley.com/datasets/g2p7vwxyn2/4). CC BY 4.0
+permits redistribution with attribution, which is given above and in the
+Dataset section. The dataset is not covered by the MIT license and remains
+under CC BY 4.0.
 
 ---
 
