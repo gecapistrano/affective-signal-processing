@@ -1,0 +1,21 @@
+NOTICE — third-party data bundled with this repository
+
+The MIT License in LICENSE applies to the source code in this repository only.
+
+The YAAD (Young Adult's Affective Data) files distributed under DATASET/ are
+the work of Muhammad Najam Dar, Sajid Gul Khawaja, Amna Rahim, Ahmad Rahim, and
+Muhammad Usman Akram, published on Mendeley Data under the Creative Commons
+Attribution 4.0 International (CC BY 4.0) license:
+
+    YAAD: Young Adult's Affective Data Using Wearable ECG and GSR Sensors
+    DOI: 10.17632/g2p7vwxyn2.4
+    https://data.mendeley.com/datasets/g2p7vwxyn2/4
+
+Those files remain under CC BY 4.0 and are redistributed here with attribution,
+as that license permits. They are not covered by the MIT License.
+
+Reference study:
+
+    Dar, M.N., Khawaja, S.G., Rahim, A., Rahim, A., Akram, M.U.
+    "YAAD: Young Adult's Affective Data Using Wearable ECG and GSR Sensors."
+    IEEE ICACS 2022. DOI: 10.1109/ICACS55311.2022.9787465

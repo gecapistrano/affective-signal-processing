@@ -192,6 +192,7 @@ Our approach differs by:
 ## License
 
 The code in this repository is released under the [MIT License](LICENSE).
+Third-party data attribution is recorded in [NOTICE](NOTICE).
 
 The YAAD dataset redistributed under `DATASET/` is the work of Dar, Khawaja,
 Rahim, Rahim, and Akram, and is licensed under
